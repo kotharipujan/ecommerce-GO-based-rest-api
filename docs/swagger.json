@@ -1,0 +1,2326 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "ecommerce api-rest with basic CRUD operations (Create, Read, Update and Delete) products, suppliers, etc. Manage automatically invoice and shipping operations",
+        "title": "go-rest-api",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "AlexVonEinzbern",
+            "url": "https://github.com/AlexVonEinzbern",
+            "email": "mario.diaz@correounivalle.edu.co"
+        },
+        "license": {
+            "name": "Apache 2.0"
+        },
+        "version": "1"
+    },
+    "host": "go-rest-api.onrender.com",
+    "basePath": "/api/v1",
+    "paths": {
+        "/categories": {
+            "get": {
+                "description": "Search all catagories in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Categories"
+                ],
+                "summary": "Search all Categories",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.CategoryResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a Category",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Categories"
+                ],
+                "summary": "Create Category",
+                "parameters": [
+                    {
+                        "description": "Category type",
+                        "name": "category",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Category"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.CategoryResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/categories/active": {
+            "get": {
+                "description": "Search active categories in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Categories"
+                ],
+                "summary": "Search all active Categories",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.CategoryResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/categories/{id}": {
+            "delete": {
+                "description": "Delete a category by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Categories"
+                ],
+                "summary": "Delete Category by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "5dd1f36f-1627-4c88-98fb-601feb9634be",
+                        "description": "Category ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "description": "Update a category by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Categories"
+                ],
+                "summary": "Update Category by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "5dd1f36f-1627-4c88-98fb-601feb9634be",
+                        "description": "Category ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update category",
+                        "name": "Category",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Category"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.CategoryResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/creditcard": {
+            "get": {
+                "description": "Search all credit cards in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "CreditCards"
+                ],
+                "summary": "Search all SearchCreditCards",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.CreditCardResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a CreditCard",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "CreditCards"
+                ],
+                "summary": "Create creditcard",
+                "parameters": [
+                    {
+                        "description": "CreditCard a subcategory",
+                        "name": "creditcard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.CreditCard"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.CreditCardResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/creditcard/{id}": {
+            "get": {
+                "description": "Search CreditCard by id in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "CreditCards"
+                ],
+                "summary": "Search CreditCard by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "5cc1f36f-1287-4c88-63fb-601feb9634be",
+                        "description": "CreditCard ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.CreditCardResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Delete a credit card by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "CreditCards"
+                ],
+                "summary": "Delete CreditCard by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "5cc1f36f-1287-4c88-63fb-601feb9634be",
+                        "description": "CreditCard ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "description": "Update a credit card by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "CreditCards"
+                ],
+                "summary": "Update CreditCard by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "5cc1f36f-1287-4c88-63fb-601feb9634be",
+                        "description": "CreditCard ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update CreditCard",
+                        "name": "CreditCard",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.CreditCard"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.CreditCardResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/customers": {
+            "get": {
+                "description": "Search all customers in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Customers"
+                ],
+                "summary": "Search all Customers",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.CustomerResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a Customer",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Customers"
+                ],
+                "summary": "Create Customer",
+                "parameters": [
+                    {
+                        "description": "Customer type",
+                        "name": "customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Customer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.CustomerResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/customers/{id}": {
+            "get": {
+                "description": "Search Customer by id in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Customers"
+                ],
+                "summary": "Search Customer by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "5dd1f36f-1627-4c88-98fb-601feb9634be",
+                        "description": "Customer ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.CustomerResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "description": "Delete a customer by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Customers"
+                ],
+                "summary": "Delete Customer by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "5dd1f36f-1627-4c88-98fb-601feb9634be",
+                        "description": "Customer ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "description": "Update a customer by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Customers"
+                ],
+                "summary": "Update Customer by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "5dd1f36f-1627-4c88-98fb-601feb9634be",
+                        "description": "Customer ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update Customer",
+                        "name": "Customer",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Customer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.CustomerResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/login": {
+            "post": {
+                "description": "Create a Login",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Login"
+                ],
+                "summary": "Create Login",
+                "parameters": [
+                    {
+                        "description": "Login type",
+                        "name": "login",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Login"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.LoginResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/login/date/{date}": {
+            "get": {
+                "description": "Search Login by date in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Login"
+                ],
+                "summary": "Search Login by Date",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "2006-01-02",
+                        "description": "Login date",
+                        "name": "date",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.LoginResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/login/{id}": {
+            "get": {
+                "description": "Search Login by customer id in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Login"
+                ],
+                "summary": "Search Login by Customer id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "5dd1f36f-1627-4c88-98fb-601feb9634be",
+                        "description": "Login ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.LoginResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/orderproducts": {
+            "get": {
+                "description": "Search all orderproducts in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "OrderProducts"
+                ],
+                "summary": "Search all OrderProducts",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.OrderProductResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a OrderProduct",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "OrderProducts"
+                ],
+                "summary": "Create OrderProduct",
+                "parameters": [
+                    {
+                        "description": "OrderProduct type",
+                        "name": "orderproduct",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.OrderProduct"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.OrderProductResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/orderproducts/{id}": {
+            "get": {
+                "description": "Search OrderProduct by id in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "OrderProducts"
+                ],
+                "summary": "Search OrderProduct by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "5dd1f36f-1627-4c88-98fb-601feb9634be",
+                        "description": "OrderProduct ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.OrderProductResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/orders": {
+            "get": {
+                "description": "Search all orders in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Search all Orders",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.OrderResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a Order",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Create Order",
+                "parameters": [
+                    {
+                        "description": "Order type",
+                        "name": "order",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Order"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.OrderResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/payments": {
+            "post": {
+                "description": "Create a Payment",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Payments"
+                ],
+                "summary": "Create Payment",
+                "parameters": [
+                    {
+                        "description": "Payment type",
+                        "name": "payment",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Payment"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.PaymentResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/payments/date/{date}": {
+            "get": {
+                "description": "Search Payments by date in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Payments"
+                ],
+                "summary": "Search Payments by Date",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "2006-01-02",
+                        "description": "Payment date",
+                        "name": "date",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.PaymentResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/payments/{id}": {
+            "get": {
+                "description": "Search Payment by id in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Payments"
+                ],
+                "summary": "Search Payment by Customer id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "2ld1f12f-2227-8s08-18cc-222fdb9634xx",
+                        "description": "Payment ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.PaymentResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/products": {
+            "get": {
+                "description": "Search all products in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Products"
+                ],
+                "summary": "Search all Products",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.ProductResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a Product",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Products"
+                ],
+                "summary": "Create Product",
+                "parameters": [
+                    {
+                        "description": "Product type",
+                        "name": "product",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Product"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.ProductResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/products/active": {
+            "get": {
+                "description": "Search all active products in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Products"
+                ],
+                "summary": "Search all active Products",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.ProductResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/products/{id}": {
+            "delete": {
+                "description": "Delete a product by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Products"
+                ],
+                "summary": "Delete a Product by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "2ld1f12f-2227-8s08-18cc-222fdb9634x",
+                        "description": "Product ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "description": "Update a product by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Products"
+                ],
+                "summary": "Update Product by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "2ld1f12f-2227-8s08-18cc-222fdb9634x",
+                        "description": "Product ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update Product",
+                        "name": "Product",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Product"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.ProductResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/shippers": {
+            "get": {
+                "description": "Search all shippers in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Shippers"
+                ],
+                "summary": "Search all Shippers",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.ShipperResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a Shipper",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Shippers"
+                ],
+                "summary": "Create Shipper",
+                "parameters": [
+                    {
+                        "description": "Shipper type",
+                        "name": "shipper",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Shipper"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.ShipperResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/shippers/{id}": {
+            "delete": {
+                "description": "Delete a shipper by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Shippers"
+                ],
+                "summary": "Delete Shipper by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "5dd1f36f-1627-4c88-98fb-601feb9634be",
+                        "description": "Shipper ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "description": "Update a shipper by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Shippers"
+                ],
+                "summary": "Update Shipper by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "5dd1f36f-1627-4c88-98fb-601feb9634be",
+                        "description": "Shipper ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update Shipper",
+                        "name": "Shipper",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Shipper"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.ShipperResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/subcategories": {
+            "get": {
+                "description": "Search all subcatagories in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Subcategories"
+                ],
+                "summary": "Search all Subcategories",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.SubcategoryResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a Subcategory",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Subcategories"
+                ],
+                "summary": "Create Subcategory",
+                "parameters": [
+                    {
+                        "description": "Create a subcategory",
+                        "name": "subcategory",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Subcategory"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.SubcategoryResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/subcategories/active": {
+            "get": {
+                "description": "Search all active categories in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Subcategories"
+                ],
+                "summary": "Search all active Subcategories",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.SubcategoryResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/subcategories/{id}": {
+            "delete": {
+                "description": "Delete a subcategory by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Subcategories"
+                ],
+                "summary": "Delete a Subcategory by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "2ld1f12f-2227-8s08-18cc-222fdb9634xx",
+                        "description": "Subcategory ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "description": "Update a subcategory by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Subcategories"
+                ],
+                "summary": "Update Subcategory by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "2ld1f12f-2227-8s08-18cc-222fdb9634xx",
+                        "description": "Subcategory ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update Subcategory",
+                        "name": "Subcategory",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Subcategory"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.SubcategoryResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/suppliers": {
+            "get": {
+                "description": "Search all suppliers in the DataBase",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Suppliers"
+                ],
+                "summary": "Search all Suppliers",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/schemas.SupplierResponse"
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "post": {
+                "description": "Create a Supplier",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Suppliers"
+                ],
+                "summary": "Create Supplier",
+                "parameters": [
+                    {
+                        "description": "Supplier type",
+                        "name": "supplier",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Supplier"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.SupplierResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        },
+        "/suppliers/{id}": {
+            "delete": {
+                "description": "Delete a supplier by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Suppliers"
+                ],
+                "summary": "Delete Supplier by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "2ld1f12f-2227-8s08-18cc-222fdb9634x",
+                        "description": "Supplier ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "description": "Update a supplier by id",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Suppliers"
+                ],
+                "summary": "Update Supplier by id",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "example": "2ld1f12f-2227-8s08-18cc-222fdb9634x",
+                        "description": "Supplier ID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    },
+                    {
+                        "description": "Update Supplier",
+                        "name": "Supplier",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/schemas.Supplier"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No Content",
+                        "schema": {
+                            "$ref": "#/definitions/schemas.SupplierResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Can not find objects",
+                        "schema": {
+                            "$ref": "#/definitions/models.APIError"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "models.APIError": {
+            "type": "object",
+            "properties": {
+                "errorCode": {
+                    "type": "integer"
+                },
+                "errorMessage": {
+                    "type": "string"
+                }
+            }
+        },
+        "schemas.Category": {
+            "type": "object",
+            "properties": {
+                "categoryName": {
+                    "type": "string",
+                    "example": "Category 1"
+                },
+                "description": {
+                    "type": "string",
+                    "example": "Description 1"
+                }
+            }
+        },
+        "schemas.CategoryResponse": {
+            "type": "object",
+            "properties": {
+                "active": {
+                    "type": "boolean",
+                    "example": false
+                },
+                "categoryName": {
+                    "type": "string",
+                    "example": "Category 1"
+                },
+                "description": {
+                    "type": "string",
+                    "example": "Description 1"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                }
+            }
+        },
+        "schemas.CreditCard": {
+            "type": "object",
+            "properties": {
+                "brand": {
+                    "type": "string",
+                    "example": "Visa"
+                },
+                "customerID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "cvv": {
+                    "type": "string",
+                    "example": "847"
+                },
+                "mm": {
+                    "type": "string",
+                    "example": "07"
+                },
+                "number": {
+                    "type": "string",
+                    "example": "4468467578025601"
+                },
+                "yyyy": {
+                    "type": "string",
+                    "example": "2025"
+                }
+            }
+        },
+        "schemas.CreditCardResponse": {
+            "type": "object",
+            "properties": {
+                "brand": {
+                    "type": "string",
+                    "example": "Visa"
+                },
+                "customerID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "cvv": {
+                    "type": "string",
+                    "example": "847"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "5cc1f36f-1287-4c88-63fb-601feb9634be"
+                },
+                "mm": {
+                    "type": "string",
+                    "example": "07"
+                },
+                "number": {
+                    "type": "string",
+                    "example": "4468467578025601"
+                },
+                "yyyy": {
+                    "type": "string",
+                    "example": "2025"
+                }
+            }
+        },
+        "schemas.Customer": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string",
+                    "example": "6597 Westheimer Rd"
+                },
+                "birthday": {
+                    "type": "string",
+                    "example": "1990-01-02"
+                },
+                "city": {
+                    "type": "string",
+                    "example": "Billings"
+                },
+                "country": {
+                    "type": "string",
+                    "example": "United States"
+                },
+                "dni": {
+                    "type": "string",
+                    "example": "105883636"
+                },
+                "email": {
+                    "type": "string",
+                    "example": "ramona.ellis@example.com"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Ramona Ellis"
+                },
+                "password": {
+                    "type": "string",
+                    "example": "addison"
+                },
+                "phone": {
+                    "type": "string",
+                    "example": "7097900"
+                },
+                "postalCode": {
+                    "type": "string",
+                    "example": "63104"
+                },
+                "userName": {
+                    "type": "string",
+                    "example": "yellowpeacock117"
+                }
+            }
+        },
+        "schemas.CustomerResponse": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string",
+                    "example": "6597 Westheimer Rd"
+                },
+                "birthday": {
+                    "type": "string",
+                    "example": "1990-01-02"
+                },
+                "city": {
+                    "type": "string",
+                    "example": "Billings"
+                },
+                "country": {
+                    "type": "string",
+                    "example": "United States"
+                },
+                "dni": {
+                    "type": "string",
+                    "example": "105883636"
+                },
+                "email": {
+                    "type": "string",
+                    "example": "ramona.ellis@example.com"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "Ramona Ellis"
+                },
+                "password": {
+                    "type": "string",
+                    "example": "addison"
+                },
+                "phone": {
+                    "type": "string",
+                    "example": "7097900"
+                },
+                "postalCode": {
+                    "type": "string",
+                    "example": "63104"
+                },
+                "userName": {
+                    "type": "string",
+                    "example": "yellowpeacock117"
+                }
+            }
+        },
+        "schemas.Login": {
+            "type": "object",
+            "properties": {
+                "customerID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                }
+            }
+        },
+        "schemas.LoginResponse": {
+            "type": "object",
+            "properties": {
+                "customerID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "9cc1g36t-6537-4d10-11fs-771may9224vv"
+                }
+            }
+        },
+        "schemas.Order": {
+            "type": "object",
+            "properties": {
+                "customerID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "orderDate": {
+                    "type": "string",
+                    "example": "1990-01-02"
+                },
+                "requiredDate": {
+                    "type": "string",
+                    "example": "1990-01-02"
+                },
+                "shipAddress": {
+                    "type": "string",
+                    "example": "6597 Westheimer Rd"
+                },
+                "shipCity": {
+                    "type": "string",
+                    "example": "Billings"
+                },
+                "shipCountry": {
+                    "type": "string",
+                    "example": "United States"
+                },
+                "shipName": {
+                    "type": "string",
+                    "example": "Servientrega"
+                },
+                "shipPostalCode": {
+                    "type": "string",
+                    "example": "63104"
+                },
+                "shippedDate": {
+                    "type": "string",
+                    "example": "1990-01-04"
+                },
+                "shipperID": {
+                    "type": "string",
+                    "example": "9cc1g36t-6537-4d10-11fs-771may9224vv"
+                }
+            }
+        },
+        "schemas.OrderProduct": {
+            "type": "object",
+            "properties": {
+                "discount": {
+                    "type": "number",
+                    "example": 2400
+                },
+                "orderID": {
+                    "type": "string",
+                    "example": "9cc1g36t-6537-4d10-11fs-771may9224vv"
+                },
+                "productID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "quantity": {
+                    "type": "integer",
+                    "example": 5
+                },
+                "unitPrice": {
+                    "type": "number",
+                    "example": 32400
+                }
+            }
+        },
+        "schemas.OrderProductResponse": {
+            "type": "object",
+            "properties": {
+                "discount": {
+                    "type": "number",
+                    "example": 2400
+                },
+                "id": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "orderID": {
+                    "type": "string",
+                    "example": "9cc1g36t-6537-4d10-11fs-771may9224vv"
+                },
+                "productID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "quantity": {
+                    "type": "integer",
+                    "example": 5
+                },
+                "unitPrice": {
+                    "type": "number",
+                    "example": 32400
+                }
+            }
+        },
+        "schemas.OrderResponse": {
+            "type": "object",
+            "properties": {
+                "customerID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "2ld1f12f-2227-8s08-18cc-222fdb9634xx"
+                },
+                "orderDate": {
+                    "type": "string",
+                    "example": "1990-01-02"
+                },
+                "requiredDate": {
+                    "type": "string",
+                    "example": "1990-01-02"
+                },
+                "shipAddress": {
+                    "type": "string",
+                    "example": "6597 Westheimer Rd"
+                },
+                "shipCity": {
+                    "type": "string",
+                    "example": "Billings"
+                },
+                "shipCountry": {
+                    "type": "string",
+                    "example": "United States"
+                },
+                "shipName": {
+                    "type": "string",
+                    "example": "not null"
+                },
+                "shipPostalCode": {
+                    "type": "string",
+                    "example": "63104"
+                },
+                "shippedDate": {
+                    "type": "string",
+                    "example": "1990-01-04"
+                },
+                "shipperID": {
+                    "type": "string",
+                    "example": "9cc1g36t-6537-4d10-11fs-771may9224vv"
+                }
+            }
+        },
+        "schemas.Payment": {
+            "type": "object",
+            "properties": {
+                "creditCardID": {
+                    "type": "string",
+                    "example": "5cc1f36f-1287-4c88-63fb-601feb9634be"
+                },
+                "orderID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                }
+            }
+        },
+        "schemas.PaymentResponse": {
+            "type": "object",
+            "properties": {
+                "creditCardID": {
+                    "type": "string",
+                    "example": "5cc1f36f-1287-4c88-63fb-601feb9634be"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "2ld1f12f-2227-8s08-18cc-222fdb9634xx"
+                },
+                "orderID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                }
+            }
+        },
+        "schemas.Product": {
+            "type": "object",
+            "properties": {
+                "categoryID": {
+                    "type": "string",
+                    "example": "5cc1f36f-1287-4c88-63fb-601feb9634be"
+                },
+                "discontinued": {
+                    "type": "boolean",
+                    "example": false
+                },
+                "productName": {
+                    "type": "string",
+                    "example": "Product 1"
+                },
+                "quantity": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "quantityPerUnit": {
+                    "type": "string",
+                    "example": "2"
+                },
+                "reorderLevel": {
+                    "type": "integer",
+                    "example": 1
+                },
+                "supplierID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "unitsInStock": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "unitsOnOrder": {
+                    "type": "integer",
+                    "example": 3
+                }
+            }
+        },
+        "schemas.ProductResponse": {
+            "type": "object",
+            "properties": {
+                "categoryID": {
+                    "type": "string",
+                    "example": "5cc1f36f-1287-4c88-63fb-601feb9634be"
+                },
+                "discontinued": {
+                    "type": "boolean",
+                    "example": false
+                },
+                "id": {
+                    "type": "string",
+                    "example": "2ld1f12f-2227-8s08-18cc-222fdb9634xx"
+                },
+                "productName": {
+                    "type": "string",
+                    "example": "Product 1"
+                },
+                "quantity": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "quantityPerUnit": {
+                    "type": "string",
+                    "example": "32400"
+                },
+                "reorderLevel": {
+                    "type": "integer",
+                    "example": 1
+                },
+                "supplierID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "unitsInStock": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "unitsOnOrder": {
+                    "type": "integer",
+                    "example": 3
+                }
+            }
+        },
+        "schemas.Shipper": {
+            "type": "object",
+            "properties": {
+                "companyName": {
+                    "type": "string",
+                    "example": "Servientrega"
+                },
+                "phone": {
+                    "type": "string",
+                    "example": "6697901"
+                }
+            }
+        },
+        "schemas.ShipperResponse": {
+            "type": "object",
+            "properties": {
+                "companyName": {
+                    "type": "string",
+                    "example": "Servientrega"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "phone": {
+                    "type": "string",
+                    "example": "6697901"
+                }
+            }
+        },
+        "schemas.Subcategory": {
+            "type": "object",
+            "properties": {
+                "categoryID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "description": {
+                    "type": "string",
+                    "example": "Description about subcategory 1"
+                },
+                "subCategoryName": {
+                    "type": "string",
+                    "example": "Subcategory 1"
+                }
+            }
+        },
+        "schemas.SubcategoryResponse": {
+            "type": "object",
+            "properties": {
+                "categoryID": {
+                    "type": "string",
+                    "example": "5dd1f36f-1627-4c88-98fb-601feb9634be"
+                },
+                "description": {
+                    "type": "string",
+                    "example": "Description about subcategory 1"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "2ld1f12f-2227-8s08-18cc-222fdb9634xx"
+                },
+                "subCategoryName": {
+                    "type": "string",
+                    "example": "Subcategory 1"
+                }
+            }
+        },
+        "schemas.Supplier": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string",
+                    "example": "49 Spring St"
+                },
+                "city": {
+                    "type": "string",
+                    "example": "Billings"
+                },
+                "companyName": {
+                    "type": "string",
+                    "example": "Arthur Clark"
+                },
+                "country": {
+                    "type": "string",
+                    "example": "United States"
+                },
+                "homePage": {
+                    "type": "string",
+                    "example": "arthur.clark.com"
+                },
+                "phone": {
+                    "type": "string",
+                    "example": "6475240"
+                },
+                "postalCode": {
+                    "type": "string",
+                    "example": "63104"
+                }
+            }
+        },
+        "schemas.SupplierResponse": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string",
+                    "example": "49 Spring St"
+                },
+                "city": {
+                    "type": "string",
+                    "example": "Billings"
+                },
+                "companyName": {
+                    "type": "string",
+                    "example": "Arthur Clark"
+                },
+                "country": {
+                    "type": "string",
+                    "example": "United States"
+                },
+                "homePage": {
+                    "type": "string",
+                    "example": "arthur.clark.com"
+                },
+                "id": {
+                    "type": "string",
+                    "example": "2ld1f12f-2227-8s08-18cc-222fdb9634xx"
+                },
+                "phone": {
+                    "type": "string",
+                    "example": "6475240"
+                },
+                "postalCode": {
+                    "type": "string",
+                    "example": "63104"
+                }
+            }
+        }
+    }
+}
